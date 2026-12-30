@@ -25,7 +25,7 @@ const resources = {
 
       footer: {
         title: "Events",
-        desc: "Bringing joy and unforgettable memories to children in need, one festive day at a time.",
+        desc: "Bringing joy and unforgettable memories to children in vulnerable situations, one festive day at a time.",
         contact: "Contact us",
         nav: "Navigation",
         rights: "All rights reserved.",
@@ -448,7 +448,7 @@ const resources = {
 
       footer: {
         title: "Événements",
-        desc: "Apporter de la joie et des souvenirs inoubliables aux enfants dans le besoin, une journée festive à la fois.",
+        desc: "Apporter de la joie et des souvenirs inoubliables aux enfants en situation de vulnérabilité, une journée festive à la fois.",
         contact: "Contactez-nous",
         nav: "Navigation",
         rights: "Tous droits réservés.",
@@ -720,11 +720,11 @@ const resources = {
           },
           {
             id: 27,
-            title: "Lancement d'Espace Inclusif",
+            title: "Lancement Espace Inclusif",
             date: "Samedi 31 octobre 2026",
             location: "7101 Avenue du Parc, Montréal, QC H3N 1X9",
             description:
-              "Cœurs Festifs a pris part au lancement d'Espace Inclusif, une initiative portée par Espace Relève. Cette rencontre a été l'occasion de souligner l'importance de créer des milieux accueillants où chaque jeune peut trouver sa place, participer et s'épanouir. Nous sommes heureux de soutenir les initiatives qui contribuent à bâtir des communautés plus inclusives et accessibles.",
+              "Cœurs Festifs a pris part au lancement Espace Inclusif, une initiative portée par Espace Relève. Cette rencontre a été l'occasion de souligner l'importance de créer des milieux accueillants où chaque jeune peut trouver sa place, participer et s'épanouir. Nous sommes heureux de soutenir les initiatives qui contribuent à bâtir des communautés plus inclusives et accessibles.",
           },
           {
             id: 28,
@@ -826,7 +826,7 @@ const ui = {
   fr: {
     nav: { menu: "Ouvrir le menu", close: "Fermer le menu", home: "Accueil" },
     home: {
-      kicker: "Des fêtes pour les enfants, à Montréal",
+      kicker: "Des fêtes pour les enfants",
       heroL1: "Des moments",
       heroL2: "qui prennent",
       heroL3: "vie.",
@@ -904,7 +904,7 @@ const ui = {
   en: {
     nav: { menu: "Open menu", close: "Close menu", home: "Home" },
     home: {
-      kicker: "Parties for kids, in Montréal",
+      kicker: "Parties for kids",
       heroL1: "Moments",
       heroL2: "that come",
       heroL3: "alive.",
