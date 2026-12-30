@@ -1,14 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
-import { useEventData } from "../data/events";
+import { useEventData, PLACEHOLDER_IMAGE } from "../data/events";
+import { LogoMarquee } from "../components/LogoMarquee";
 import { PARTNERS, SPONSORS, VOLUNTEER_COUNT } from "../data/partners";
 import { formatEventDate, getStatus, groupByYear, parseLocal } from "../utils/eventDates";
 import { useEventMeta } from "../components/useEventMeta";
 import { EMAIL, INSTAGRAM_URL } from "../components/eventActions";
 import { Coloured, Hl, Rv, SPARK, Stroke } from "../components/Crayon";
 import { Event } from "../schema/event";
-import commonPic from "../assets/commonPic.jpg";
+import commonPic from "../assets/fondatrices2026.jpg";
 import logo from "../assets/logo.png";
 import "./HomePage.css";
 
@@ -77,7 +78,7 @@ const Pile: React.FC<{ events: Event[] }> = ({ events }) => {
 
   return (
     <div className="pile-wrap">
-      <Coloured shape="heart" fill="coral" line="cherry" className="bigheart" delay={0.3} dur={2} />
+      <Coloured shape="heart" fill="coral" line="berry" className="bigheart" delay={0.3} dur={2} />
       <div
         className="pile"
         ref={pileRef}
@@ -132,21 +133,21 @@ const Hero: React.FC<{ pile: Event[] }> = ({ pile }) => {
         <Stroke viewBox="0 0 46 30" color="coral" width={3.4} delay={1.4} style={{ width: 46, height: 30 }} d="M3 20c6-14 10 8 16-6s10 8 16-6 8 4 8 4" />
       </div>
       <div className="conf" style={{ left: "56%", top: "74%" }} aria-hidden="true">
-        <Stroke viewBox="0 0 34 34" color="gold" width={3.4} delay={1.7} style={{ width: 34, height: 34 }} d="M17 17c0-3 4-3 4 0s-5 6-8 3-1-11 5-11 11 6 9 13-11 9-16 5" />
+        <Stroke viewBox="0 0 34 34" color="champagne" width={3.4} delay={1.7} style={{ width: 34, height: 34 }} d="M17 17c0-3 4-3 4 0s-5 6-8 3-1-11 5-11 11 6 9 13-11 9-16 5" />
       </div>
       <div>
         <span className="kick hand">
-          <Stroke viewBox="0 0 24 24" color="gold" width={2.6} delay={0.2} d={SPARK} />
+          <Stroke viewBox="0 0 24 24" color="champagne" width={2.6} delay={0.2} d={SPARK} />
           {t("ui.home.kicker")}
         </span>
         <h1 id="hero-title">
           <span className="l">{t("ui.home.heroL1")}</span>
           <span className="l">{t("ui.home.heroL2")}</span>
           <span className="l">
-            <Hl className="vie" color="gold" delay={0.9} dur={1}>
+            <Hl className="vie" color="champagne" delay={0.9} dur={1}>
               {t("ui.home.heroL3")}
               <Stroke className="spk1" viewBox="0 0 24 24" color="coral" width={2.6} delay={1.8} dur={0.5} d={SPARK} />
-              <Stroke className="spk2" viewBox="0 0 24 24" color="gold" width={3} delay={2.1} dur={0.4} d={SPARK} />
+              <Stroke className="spk2" viewBox="0 0 24 24" color="champagne" width={3} delay={2.1} dur={0.4} d={SPARK} />
             </Hl>
           </span>
         </h1>
@@ -185,7 +186,7 @@ const Year: React.FC<{ year: string; events: Event[] }> = ({ year, events }) => 
       <div className="wrap">
         <Rv className="year-head">
           <h2 id="year-title">
-            <Trans i18nKey="ui.home.yearTitle" values={{ year }} components={{ h: <Hl color="cherry" delay={0.4} dur={0.8} /> }} />
+            <Trans i18nKey="ui.home.yearTitle" values={{ year }} components={{ h: <Hl color="berry" delay={0.4} dur={0.8} /> }} />
           </h2>
           <p>{t("ui.home.yearLead")}</p>
         </Rv>
@@ -195,7 +196,7 @@ const Year: React.FC<{ year: string; events: Event[] }> = ({ year, events }) => 
               {t("ui.home.yearBusy", { count: busy })}
             </span>
           )}
-          <Stroke viewBox="0 0 1000 14" color="gold" width={2.6} delay={0.2} dur={1.8} stretch d="M2 7Q60 1 125 7T250 7T375 7T500 7T625 7T750 7T875 7T998 7" />
+          <Stroke viewBox="0 0 1000 14" color="champagne" width={2.6} delay={0.2} dur={1.8} stretch d="M2 7Q60 1 125 7T250 7T375 7T500 7T625 7T750 7T875 7T998 7" />
           <ol className="months">
             {byMonth.map((list, m) => {
               const name = monthName.format(new Date(2000, m, 1));
@@ -282,15 +283,18 @@ const NoParty = () => {
 
 const STEPS = [
   { shape: "house", fill: "pink", c: "var(--c-coral)" },
-  { shape: "heart", fill: "coral", c: "var(--c-gold)" },
-  { shape: "star", fill: "gold", c: "var(--c-cherry)" },
+  { shape: "heart", fill: "coral", c: "var(--c-champagne)" },
+  { shape: "star", fill: "champagne", c: "var(--c-berry)" },
 ] as const;
 
 const VALUES = [
   { key: "compassionTitle", c: "var(--c-coral)", r: "-2deg" },
-  { key: "communityTitle", c: "var(--c-gold)", r: "1.5deg" },
+  { key: "communityTitle", c: "var(--c-champagne)", r: "1.5deg" },
   { key: "inclusionTitle", c: "var(--c-blush)", r: "-1deg" },
 ];
+
+/** How many recent posters the hero pile cycles through. */
+const PILE_SIZE = 10;
 
 export const HomePage = () => {
   const { t } = useTranslation();
@@ -298,9 +302,8 @@ export const HomePage = () => {
   const upcoming = events.filter((e) => getStatus(e) === "upcoming");
   const next = upcoming[0];
 
-  // Pile: upcoming first; otherwise open on Halloween (a portrait poster reads best on top).
-  const lead = upcoming.length ? 0 : Math.max(0, events.findIndex((e) => e.id === "6"));
-  const pile = [...events.slice(lead), ...events.slice(0, lead)].filter((e) => e.image);
+  // Pile: the most recent events that have a real photo (upcoming first, then newest past).
+  const pile = events.filter((e) => e.image && e.image !== PLACEHOLDER_IMAGE).slice(0, PILE_SIZE);
 
   // Timeline: the latest year with a real season of parties (3+), else the latest year.
   const years = groupByYear(events).filter((g) => g.year);
@@ -319,9 +322,9 @@ export const HomePage = () => {
               i18nKey="ui.home.says"
               values={{ v: VOLUNTEER_COUNT, e: events.length, o: PARTNERS.length + SPONSORS.length }}
               components={{
-                v: <Hl color="gold" delay={0.3} />,
+                v: <Hl color="champagne" delay={0.3} />,
                 e: <Hl color="coral" delay={0.8} dur={0.6} />,
-                o: <Hl color="gold" delay={1.3} />,
+                o: <Hl color="champagne" delay={1.3} />,
                 m: <span className="muted" />,
               }}
             />
@@ -340,13 +343,13 @@ export const HomePage = () => {
           {STEPS.map((s, i) => (
             <Rv as="li" key={s.shape} style={{ "--c": s.c } as React.CSSProperties}>
               <div className="ico">
-                <Coloured shape={s.shape} fill={s.fill} line="cherry" gap={5} />
+                <Coloured shape={s.shape} fill={s.fill} line="berry" gap={5} />
               </div>
               <span className="num hand" aria-hidden="true">
                 {i + 1}
               </span>
               <h3>{t(`ui.home.step${i + 1}Title`)}</h3>
-              <p>{t(`ui.home.step${i + 1}Text`, { count: VOLUNTEER_COUNT })}</p>
+              <p>{t(`ui.home.step${i + 1}Text`, { n: VOLUNTEER_COUNT })}</p>
             </Rv>
           ))}
         </ol>
@@ -360,14 +363,14 @@ export const HomePage = () => {
           <span className="tape" aria-hidden="true" />
           <span className="tape" aria-hidden="true" />
           <div className="frame">
-            <img src={commonPic} alt={t("ui.home.photoAlt")} loading="lazy" decoding="async" width={1074} height={1074} />
+            <img src={commonPic} alt={t("ui.home.photoAlt")} loading="lazy" decoding="async" width={929} height={1323} />
             <span className="cap2 hand">{t("ui.home.photoCaption")}</span>
           </div>
           <span className="note hand" aria-hidden="true">
             {t("ui.home.photoNote")}
           </span>
-          <Stroke className="arrow" viewBox="0 0 120 90" color="cherry" width={2.6} delay={0.5} d="M110 8C70 2 30 18 24 62M38 52L24 66l-8-18" />
-          <Coloured shape="heart" fill="gold" line="cherry" className="h1s" delay={0.8} dur={1.2} />
+          <Stroke className="arrow" viewBox="0 0 120 90" color="berry" width={2.6} delay={0.5} d="M110 8C70 2 30 18 24 62M38 52L24 66l-8-18" />
+          <Coloured shape="heart" fill="champagne" line="berry" className="h1s" delay={0.8} dur={1.2} />
         </Rv>
         <Rv>
           <span className="kk hand">{t("ui.home.usKicker")}</span>
@@ -392,25 +395,16 @@ export const HomePage = () => {
         <Rv className="wrap">
           <span className="merci hand">
             {t("ui.home.merci")}
-            <Stroke viewBox="0 0 80 80" color="cherry" width={4} delay={0.5} d="M40 68C14 50 8 32 20 22c10-8 18-2 20 6 2-8 10-14 20-6 12 10 6 28-20 46z" />
+            <Stroke viewBox="0 0 80 80" color="berry" width={4} delay={0.5} d="M40 68C14 50 8 32 20 22c10-8 18-2 20 6 2-8 10-14 20-6 12 10 6 28-20 46z" />
           </span>
           <h2 id="credits-title">{t("ui.home.creditsTitle", { count: PARTNERS.length + SPONSORS.length })}</h2>
-          <div className="cols">
-            {[
-              { label: t("events.partner"), orgs: PARTNERS, c: "var(--c-coral)" },
-              { label: t("events.sponsor"), orgs: SPONSORS, c: "var(--c-gold)" },
-            ].map((g) => (
-              <div key={g.label} style={{ "--c": g.c } as React.CSSProperties}>
-                <h3>{g.label}</h3>
-                <ul>
-                  {g.orgs.map((o) => (
-                    <li key={o.name}>{o.name}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </Rv>
+        <div className="logos">
+          <h3 className="hand">{t("events.partner")}</h3>
+          <LogoMarquee orgs={PARTNERS} label={t("events.partner")} seconds={45} />
+          <h3 className="hand">{t("events.sponsor")}</h3>
+          <LogoMarquee orgs={SPONSORS} label={t("events.sponsor")} reverse seconds={30} repeat={3} />
+        </div>
       </section>
 
       {/* closing */}
@@ -418,7 +412,7 @@ export const HomePage = () => {
         <div className="wrap">
           <Rv>{next ? <NextParty event={next} /> : <NoParty />}</Rv>
           <Rv className="endart">
-            <Coloured shape="heart" fill="cherry" line="wine" className="heart" delay={0.4} dur={2} />
+            <Coloured shape="heart" fill="berry" line="cocoa" className="heart" delay={0.4} dur={2} />
             <div className="stk">
               <img src={logo} alt="" width={848} height={848} loading="lazy" />
             </div>

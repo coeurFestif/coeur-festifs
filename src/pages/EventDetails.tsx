@@ -59,15 +59,15 @@ const TopLine = styled.div`
   gap: var(--sp-3);
   flex-wrap: wrap;
 
-  p { font-family: var(--f-display); font-weight: 800; color: var(--c-primary); letter-spacing: -0.02em; }
+  p { font-family: var(--f-title); font-weight: 450; color: var(--c-primary); letter-spacing: -0.015em; }
 `;
 
 const Title = styled.h1`
-  font-family: var(--f-display);
-  font-weight: 800;
+  font-family: var(--f-title);
+  font-weight: 450;
   font-size: clamp(2.25rem, 4.5vw, 3.5rem);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 `;
 
 const Rows = styled.ul`

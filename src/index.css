@@ -4,35 +4,49 @@
    Design tokens — "Crayon" direction, colours taken from the logo
 ───────────────────────────────────────────── */
 :root {
-  /* Brand */
-  --c-paper:  #fff5ef;
-  --c-blush:  #fde4e1;
-  --c-coral:  #f86668;
-  --c-cherry: #c81e2b;
-  --c-wine:   #5e0b1c;
-  --c-gold:   #f2b92f;
+  /* Brand: "Confetti", every colour picked from the logo (Dec 2026).
+     Replaced cherry red + mustard gold (read as fast food). */
+  --c-paper:  #fff8f5;   /* warm pink-cream page */
+  --c-blush:  #fde4e1;   /* logo background, section wash */
+  --c-coral:  #f2676a;   /* logo heart */
+  --c-berry:  #c93d55;   /* deep rose, the "Cœurs" script: buttons, links, key words */
+  --c-berry-dark: #a92f45; /* berry hover */
+  --c-cocoa:  #3d1d28;   /* dark sections, footer */
+  --c-champagne: #e8c77a; /* logo confetti gold: highlighter, small accents, offset shadows */
+  --c-peach:  #fbcbb4;   /* soft bridge between pink and gold */
 
-  /* Ink & neutrals (warm, derived from the wine) */
-  --c-ink:      #2b1a24;
-  --c-graphite: #4a3540;
-  --c-slate:    #6e5a63;
-  --c-ash:      #9a8790;
-  --c-silver:   #e3cfca;
-  --c-hair:     #f0ddd7;
-  --c-white:    #fffaf5;
+  /* Festive gradient + abstract confetti, as on the logo. */
+  --grad-festive: linear-gradient(135deg, #fde4e1 0%, #fbcbb4 48%, #f4d9a0 100%);
+  --confetti:
+    radial-gradient(circle at 12% 22%, rgba(232,199,122,.9) 0 3px, transparent 4px),
+    radial-gradient(circle at 78% 14%, rgba(242,103,106,.55) 0 4px, transparent 5px),
+    radial-gradient(circle at 34% 70%, rgba(232,199,122,.8) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 64%, rgba(232,199,122,.9) 0 3px, transparent 4px),
+    radial-gradient(circle at 56% 40%, rgba(201,61,85,.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 6% 86%, rgba(242,103,106,.5) 0 3px, transparent 4px);
 
-  --c-primary:  var(--c-cherry);
+  /* Ink & neutrals (warm, derived from the cocoa) */
+  --c-ink:      #2b1a20;
+  --c-graphite: #4a343b;
+  --c-slate:    #6e5a60;
+  --c-ash:      #9a878c;
+  --c-silver:   #ead6d2;
+  --c-hair:     #f5e3df;
+  --c-white:    #fffbf8;
+
+  --c-primary:  var(--c-berry);
 
   --wash-coral: var(--c-blush);
-  --tint-hero:  linear-gradient(90deg, rgba(94,11,28,.78) 0%, rgba(200,30,43,.3) 60%, rgba(248,102,104,.12) 100%);
+  --tint-hero:  linear-gradient(90deg, rgba(61,29,40,.78) 0%, rgba(201,61,85,.3) 60%, rgba(248,102,104,.12) 100%);
 
-  --c-status-upcoming: var(--c-cherry);
+  --c-status-upcoming: var(--c-berry);
   --c-status-past:     var(--c-ash);
 
   /* Typography */
   --f-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --f-body:    'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-hand:    'Caveat Brush', 'Comic Sans MS', cursive;
+  --f-hand:    'Caveat', 'Comic Sans MS', cursive; /* fine script, like the logo's "Cœurs" */
+  --f-title:   'Fraunces', Georgia, serif; /* elegant serif titles, echoes the logo's "FESTIFS" */
 
   /* Spacing */
   --sp-1: 4px;  --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
@@ -51,9 +65,12 @@
   --r-pill:  960px;
 
   /* Elevation: "sticker" look, a 2px ink outline plus an offset shadow */
-  --sh-card:  0 0 0 2px var(--c-ink), 4px 4px 0 var(--c-ink);
-  --sh-float: 0 22px 40px -18px rgba(94,11,28,.45);
-  --sh-event: 0 0 0 2px var(--c-ink), 6px 6px 0 var(--c-coral);
+  /* Fine line + soft blur, like the logo ribbon (was a 2px ink outline + hard offset shadow). */
+  --line:     1px solid rgba(61,29,40,.16);
+  --soft:     0 1px 2px rgba(61,29,40,.06), 0 18px 40px -22px rgba(61,29,40,.32);
+  --sh-card:  0 0 0 1px rgba(61,29,40,.12), 0 14px 30px -18px rgba(61,29,40,.35);
+  --sh-float: 0 22px 40px -18px rgba(61,29,40,.45);
+  --sh-event: 0 0 0 1px rgba(61,29,40,.12), 0 24px 48px -24px rgba(201,61,85,.45);
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -102,8 +119,8 @@ body::after {
   mix-blend-mode: multiply;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .38 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-::selection { background: var(--c-gold); color: var(--c-ink); }
-.hand { font-family: var(--f-hand); font-weight: 400; letter-spacing: .01em; line-height: 1.05; }
+::selection { background: var(--c-champagne); color: var(--c-ink); }
+.hand { font-family: var(--f-hand); font-weight: 600; letter-spacing: .01em; line-height: 1.05; }
 
 /* ─────────────────────────────────────────────
    Crayon kit (see components/Crayon.tsx)
@@ -143,7 +160,7 @@ button { font-family: var(--f-body); cursor: pointer; }
 a { color: inherit; }
 
 :focus-visible {
-  outline: 3px solid var(--c-cherry);
+  outline: 3px solid var(--c-berry);
   outline-offset: 3px;
   border-radius: 4px;
 }

@@ -20,21 +20,21 @@ const Figure = styled.div`
   flex-direction: column;
   gap: var(--sp-3);
   padding-top: var(--sp-5);
-  border-top: 1px solid var(--c-ink);
+  border-top: var(--line);
 
   dd {
     order: -1;
-    font-family: var(--f-display);
-    font-weight: 800;
+    font-family: var(--f-title);
+    font-weight: 450;
     font-size: clamp(4.5rem, 10vw, 7rem);
     line-height: 0.8;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
     font-variant-numeric: tabular-nums;
   }
   dt { font-size: 1.05rem; color: var(--c-slate); max-width: 14em; }
 `;
 
-export const Figures: React.FC<{ items: { n: number; label: string }[] }> = ({ items }) => (
+export const Figures: React.FC<{ items: { n: number | string; label: string }[] }> = ({ items }) => (
   <Numbers>
     {items.map((f, i) => (
       <Reveal key={f.label} delay={i * 90}>

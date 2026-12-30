@@ -48,17 +48,17 @@ const Brand = styled(Link)`
     border-radius: 50%;
     overflow: hidden;
     background: var(--c-blush);
-    border: 2px solid var(--c-ink);
+    border: var(--line);
     rotate: -6deg;
     transition: rotate 300ms var(--ease-out);
   }
   .lm img { width: 200%; max-width: none; margin: -44% 0 0 -54%; }
   &:hover .lm { rotate: 6deg; }
   span {
-    font-family: var(--f-display);
-    font-weight: 800;
+    font-family: var(--f-title);
+    font-weight: 450;
     font-size: 1.25rem;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     color: var(--c-ink);
   }
 `;
@@ -123,7 +123,7 @@ const LangBtn = styled.button<{ $on: boolean }>`
   font-weight: 700;
   background: ${(p) => (p.$on ? "var(--c-white)" : "transparent")};
   color: ${(p) => (p.$on ? "var(--c-ink)" : "var(--c-slate)")};
-  box-shadow: ${(p) => (p.$on ? "0 0 0 1.5px var(--c-ink)" : "none")};
+  box-shadow: ${(p) => (p.$on ? "0 0 0 1px rgba(61, 29, 40, 0.16), 0 2px 6px -2px rgba(61, 29, 40, 0.25)" : "none")};
   transition: background 150ms ease, color 150ms ease;
 `;
 
@@ -133,20 +133,20 @@ const Donate = styled.a`
   gap: 8px;
   min-height: 40px;
   padding: 8px 18px;
-  border-radius: var(--r-btn);
-  background: var(--c-cherry);
+  border-radius: 999px;
+  background: var(--c-berry);
   color: var(--c-white);
-  border: 2px solid var(--c-ink);
-  box-shadow: 3px 3px 0 var(--c-ink);
-  font-weight: 700;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 20px -10px rgba(201, 61, 85, 0.7);
+  font-weight: 600;
   font-size: 0.9rem;
   letter-spacing: -0.01em;
   text-decoration: none;
   transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background 150ms ease;
 
-  svg { color: var(--c-gold); }
-  &:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--c-ink); background: #a8141f; }
-  &:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--c-ink); }
+  svg { color: var(--c-champagne); }
+  &:hover { transform: translateY(-1px); box-shadow: 0 12px 24px -10px rgba(201, 61, 85, 0.75); background: var(--c-berry-dark); }
+  &:active { transform: translateY(0); }
 
   @media (max-width: 480px) { span { display: none; } padding: 8px 12px; }
 `;
@@ -157,7 +157,7 @@ const Burger = styled.button`
   height: 40px;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--c-ink);
+  border: var(--line);
   border-radius: var(--r-btn);
   background: var(--c-white);
   color: var(--c-ink);
@@ -186,7 +186,7 @@ const Sheet = styled.div<{ $open: boolean }>`
   z-index: calc(var(--z-drawer) + 1);
   padding: var(--sp-4) var(--gutter) var(--sp-8);
   background: var(--c-paper);
-  border-bottom: 2px solid var(--c-ink);
+  border-bottom: var(--line);
   border-radius: 0 0 var(--r-modal) var(--r-modal);
   box-shadow: var(--sh-float);
   transform: translateY(${(p) => (p.$open ? "0" : "-105%")});
@@ -204,10 +204,10 @@ const SheetHead = styled.div`
 const SheetLink = styled(Link)`
   display: block;
   padding: 10px 0;
-  font-family: var(--f-display);
-  font-weight: 800;
+  font-family: var(--f-title);
+  font-weight: 450;
   font-size: 2rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   color: var(--c-ash);
   text-decoration: none;
 

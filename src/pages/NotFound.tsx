@@ -16,18 +16,18 @@ const Wrap = styled(Container)`
 `;
 
 const Code = styled.p`
-  font-family: var(--f-display);
-  font-weight: 800;
+  font-family: var(--f-title);
+  font-weight: 450;
   font-size: clamp(6rem, 18vw, 11rem);
   line-height: 0.8;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
 `;
 
 const Title = styled.h1`
-  font-family: var(--f-display);
-  font-weight: 800;
+  font-family: var(--f-title);
+  font-weight: 450;
   font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 `;
 
 const Actions = styled.div`

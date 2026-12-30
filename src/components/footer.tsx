@@ -7,7 +7,7 @@ import { EMAIL, FACEBOOK_URL, INSTAGRAM_URL, LINKEDIN_URL } from "./eventActions
 
 const Shell = styled.footer`
   margin-top: auto;
-  background: var(--c-wine);
+  background: var(--c-cocoa);
   color: var(--c-white);
 `;
 
@@ -32,11 +32,11 @@ const Sign = styled.div`
   gap: var(--sp-4);
 
   p.big {
-    font-family: var(--f-display);
-    font-weight: 800;
-    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-family: var(--f-title);
+    font-weight: 400;
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
     max-width: 16em;
   }
 `;
@@ -49,7 +49,7 @@ const Mail = styled.a`
   text-decoration: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
-  text-decoration-color: var(--c-gold);
+  text-decoration-color: var(--c-champagne);
 
   &:hover { text-decoration-color: var(--c-coral); }
 `;
@@ -67,7 +67,7 @@ const Col = styled.div`
   flex-direction: column;
   gap: var(--sp-2);
 
-  h2 { font-family: var(--f-hand); font-size: 1.5rem; font-weight: 400; color: var(--c-gold); margin-bottom: var(--sp-1); }
+  h2 { font-family: var(--f-hand); font-size: 1.5rem; font-weight: 400; color: var(--c-champagne); margin-bottom: var(--sp-1); }
   a {
     display: inline-flex;
     align-items: center;

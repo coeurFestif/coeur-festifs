@@ -20,20 +20,20 @@ export const Section = styled.section<{ $wash?: boolean }>`
 /* ── Type ──────────────────────────────────────────────────── */
 
 export const Display = styled.h1`
-  font-family: var(--f-display);
-  font-weight: 800;
+  font-family: var(--f-title);
+  font-weight: 450;
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   color: var(--c-ink);
 `;
 
 export const SectionTitle = styled.h2`
-  font-family: var(--f-display);
-  font-weight: 800;
+  font-family: var(--f-title);
+  font-weight: 450;
   font-size: clamp(1.75rem, 3.4vw, 2.5rem);
   line-height: 1.05;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   color: var(--c-ink);
 `;
 
@@ -53,33 +53,35 @@ const buttonBase = css`
   gap: 8px;
   min-height: 44px;
   padding: 10px 22px;
-  border-radius: var(--r-btn);
+  border-radius: 999px;
   font-family: var(--f-body);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: -0.02em;
   text-decoration: none;
   cursor: pointer;
-  border: 2px solid var(--c-ink);
-  box-shadow: 4px 4px 0 var(--c-ink);
+  border: 1px solid transparent;
   transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 150ms ease, color 150ms ease;
 
-  &:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--c-ink); }
-  &:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--c-ink); }
+  &:hover { transform: translateY(-2px); }
+  &:active { transform: translateY(0); }
   svg { flex-shrink: 0; }
 `;
 
 const filled = css`
   ${buttonBase}
-  background: var(--c-cherry);
+  background: var(--c-berry);
   color: var(--c-white);
-  &:hover { background: #a8141f; }
+  box-shadow: 0 10px 24px -12px rgba(201, 61, 85, 0.7);
+  &:hover { background: var(--c-berry-dark); box-shadow: 0 14px 28px -12px rgba(201, 61, 85, 0.75); }
 `;
 
 const outline = css`
   ${buttonBase}
   background: var(--c-white);
   color: var(--c-ink);
+  border: var(--line);
+  box-shadow: var(--soft);
   &:hover { background: var(--c-blush); }
 `;
 
@@ -100,7 +102,7 @@ export const TextLink = styled(Link)`
   text-decoration: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
-  text-decoration-color: var(--c-gold);
+  text-decoration-color: var(--c-champagne);
   transition: text-decoration-color 200ms ease;
 
   &:hover { text-decoration-color: var(--c-coral); }
@@ -119,7 +121,7 @@ const Pill = styled.span<{ $status: EventStatus }>`
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  background: ${(p) => (p.$status === "upcoming" ? "rgba(230,57,70,.10)" : "rgba(0,0,0,.05)")};
+  background: ${(p) => (p.$status === "upcoming" ? "rgba(201,61,85,.10)" : "rgba(0,0,0,.05)")};
   color: ${(p) => (p.$status === "upcoming" ? "var(--c-status-upcoming)" : "var(--c-slate)")};
 
   &::before {
