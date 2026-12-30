@@ -7,7 +7,7 @@ import { PARTNERS, VOLUNTEER_COUNT } from "../data/partners";
 import { Figures, Founders } from "../components/Showcase";
 import { ButtonA, Container, Display, Lead, OutlineA, Reveal, Section, SectionTitle } from "../components/ui";
 import { EMAIL, INSTAGRAM_URL } from "../components/eventActions";
-import commonPic from "../assets/commonPic.jpg";
+import commonPic from "../assets/fondatrices2026.jpg";
 
 const Intro = styled(Container)`
   display: grid;
@@ -68,7 +68,7 @@ const Stack = styled.div`
 const Values = styled.ol`
   list-style: none;
   margin-top: var(--sp-10);
-  border-top: 1px solid var(--c-ink);
+  border-top: var(--line);
 `;
 
 const Value = styled.div`
@@ -80,10 +80,10 @@ const Value = styled.div`
   border-bottom: 1px solid var(--c-hair);
 
   h3 {
-    font-family: var(--f-display);
-    font-weight: 800;
+    font-family: var(--f-title);
+    font-weight: 450;
     font-size: clamp(1.75rem, 3.6vw, 2.75rem);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
     line-height: 1;
   }
   p { font-size: 1.1rem; color: var(--c-graphite); max-width: 32em; }

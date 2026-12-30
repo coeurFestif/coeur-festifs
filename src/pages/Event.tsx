@@ -85,10 +85,10 @@ const YearHead = styled.h2`
   margin-bottom: var(--sp-6);
   padding-bottom: var(--sp-3);
   border-bottom: 1px solid var(--c-hair);
-  font-family: var(--f-display);
-  font-weight: 800;
+  font-family: var(--f-title);
+  font-weight: 450;
   font-size: 2rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 
   small {
     font-family: var(--f-body);

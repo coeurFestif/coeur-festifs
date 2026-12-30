@@ -26,13 +26,9 @@ const Tile = styled.div`
     max-height: 48px;
     max-width: 100%;
     object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.75;
-    transition: filter 250ms ease, opacity 250ms ease;
   }
 
   &:hover { transform: translateY(-2px); }
-  &:hover img { filter: none; opacity: 1; }
 `;
 
 export const OrgGrid: React.FC<{ orgs: Org[] }> = ({ orgs }) => (

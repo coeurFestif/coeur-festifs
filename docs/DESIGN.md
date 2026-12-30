@@ -3,6 +3,22 @@
 
 **Thème :** clair uniquement.
 
+**Palette actuelle (2026-12-30) : « Confettis ».** Toutes les couleurs viennent du logo. Le code (`src/index.css`, direction « Crayon ») fait foi. Remplace le rouge cerise + jaune moutarde (trop « fast-food »), puis un essai rose + lilas rejeté (le lilas n'est pas dans le logo).
+
+| Token | Valeur | Rôle |
+|---|---|---|
+| `--c-paper` | `#fff8f5` | fond |
+| `--c-blush` | `#fde4e1` | fond du logo, lavis des sections |
+| `--c-coral` | `#f2676a` | cœur du logo |
+| `--c-berry` / `--c-berry-dark` | `#c93d55` / `#a92f45` | rose profond de « Cœurs » : boutons, liens, mots clés |
+| `--c-cocoa` | `#3d1d28` | sections sombres, pied de page |
+| `--c-champagne` | `#e8c77a` | or des confettis : surligneur, petits accents, ombres décalées. Jamais en grand aplat. |
+| `--c-peach` | `#fbcbb4` | transition rose → or |
+| `--grad-festive` | rose → pêche → champagne, 135° | grande bande de fin |
+| `--confetti` | points or/corail en dégradés radiaux | motif abstrait (crédits, bande de fin) |
+
+**Style « Invitation dessinée » (2026-12-30, tout le site).** Le logo est fin et dessiné à la main, le site doit l'être aussi. Titres en **Fraunces** (`--f-title`, empattement doux, graisse ~420, *vie.* en italique). Annotations en **Caveat** (plus fine que Caveat Brush). Traits fins `1px rgba(61,29,40,.16)` (`--line`) et ombres douces floues (`--soft`, `--sh-card`, `--sh-event`) au lieu des contours noirs de 2px et des ombres pleines décalées, qui faisaient « menu de fast-food ». Boutons pilule rose profond, sans contour noir.
+
 **Direction actuelle (2026-09-23) : « Invitation ».** Ancrée sur la structure réelle du design system **Partiful** (styles.refero.design), une app d'invitations à des fêtes : système d'action noir/blanc, tuiles d'invitation en portrait, badges de statut sémantiques, gros chiffres d'affichage. Adaptée à nos contenus : les affiches d'événements jouent le rôle des tuiles d'invitation. Remplace toutes les directions précédentes (voir Historique).
 
 ## Règles (valeur exacte + ce qu'elle remplace)

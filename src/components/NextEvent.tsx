@@ -47,19 +47,19 @@ const Body = styled.div`
 `;
 
 const Countdown = styled.p`
-  font-family: var(--f-display);
-  font-weight: 800;
+  font-family: var(--f-title);
+  font-weight: 450;
   font-size: 1.1rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   color: var(--c-primary);
 `;
 
 const Title = styled.h3`
-  font-family: var(--f-display);
-  font-weight: 800;
+  font-family: var(--f-title);
+  font-weight: 450;
   font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   line-height: 1.05;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 `;
 
 const Facts = styled.dl`
@@ -115,8 +115,8 @@ const EmptyStack = styled.div`
     border-style: solid;
     border-color: var(--c-hair);
     box-shadow: var(--sh-card);
-    font-family: var(--f-display);
-    font-weight: 800;
+    font-family: var(--f-title);
+    font-weight: 450;
     font-size: 2.5rem;
     color: var(--c-primary);
   }
@@ -128,10 +128,10 @@ const EmptyText = styled.div`
   gap: var(--sp-3);
 
   h3 {
-    font-family: var(--f-display);
-    font-weight: 800;
+    font-family: var(--f-title);
+    font-weight: 450;
     font-size: 1.6rem;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
     line-height: 1.1;
   }
   p { color: var(--c-slate); max-width: 36em; }

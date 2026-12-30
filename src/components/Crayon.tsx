@@ -7,10 +7,10 @@ import React, { useEffect, useId, useMemo, useRef, useState } from "react";
  */
 
 export const COL = {
-  gold: "#f2b92f",
+  champagne: "#e8c77a",
   coral: "#f86668",
-  cherry: "#c81e2b",
-  wine: "#5e0b1c",
+  berry: "#c93d55",
+  cocoa: "#3d1d28",
   blush: "#fde4e1",
   pink: "#f9b6b4",
 } as const;
@@ -103,9 +103,9 @@ export const Coloured: React.FC<
   );
 };
 
-/** Highlighter scribble behind a word: <Hl color="gold">36 bénévoles</Hl>. */
+/** Highlighter scribble behind a word: <Hl color="champagne">36 bénévoles</Hl>. */
 export const Hl: React.FC<Timing & { color?: Colour; children?: React.ReactNode; className?: string }> = ({
-  color = "gold",
+  color = "champagne",
   children,
   className = "",
   ...t
