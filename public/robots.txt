@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://coeur-festifs.vercel.app/sitemap.xml
+Sitemap: https://coeursfestifs.vercel.app/sitemap.xml
